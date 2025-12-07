@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR & BLANC | Haute Pâtisserie</title>
+    
+    <!-- Premium Fonts: Playfair Display (Serif) & Lato (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. SETTINGS & VARIABLES --- */
+        :root {
+            --gold: #D4AF37;
+            --gold-gradient: linear-gradient(45deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            --dark-choco: #1a0f0f; /* Very dark brown, almost black */
+            --milk-choco: #3e2723;
+            --cream: #fdfbf7;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-choco);
+            color: var(--cream);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* --- 2. UTILITY CLASSES --- */
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; /* Fallback */
+            color: var(--gold);
+        }
+
+        .btn-gold {
+            padding: 15px 40px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: var(--font-body);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background: var(--gold);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-gold:hover::before { width: 100%; }
+        .btn-gold:hover { color: var(--dark-choco); }
+
+        /* --- 3. NAVIGATION --- */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: 0.5s;
+        }
+
+        nav.scrolled {
+            background: rgba(26, 15, 15, 0.95);
+            padding: 1rem 4rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .nav-items {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-items a {
+            text-decoration: none;
+            color: var(--cream);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .nav-items a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0; width: 0; height: 1px;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+        .nav-items a:hover::after { width: 100%; }
+
+        .nav-icons i { margin-left: 20px; cursor: pointer; color: var(--gold); }
+
+        /* --- 4. HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=1974&auto=format&fit=crop') no-repeat center center/cover;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(26,15,15,0.8) 100%);
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: rgba(253, 251, 247, 0.8);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.8s;
+        }
+
+        /* --- 5. INTRO / WELCOME --- */
+        .intro {
+            padding: 8rem 10%;
+            text-align: center;
+            background-color: var(--dark-choco);
+            position: relative;
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .intro p {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            color: #aaa;
+        }
+
+        /* --- 6. PRODUCT CAROUSEL (CSS GRID) --- */
+        .products {
+            padding: 2rem 5% 8rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .product-card {
+            background: #231717;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 2rem;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .img-wrapper {
+            height: 250px;
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border-radius: 50%; /* Circle images for luxury feel */
+            width: 250px;
+            margin: 0 auto 2rem;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .product-card:hover img { transform: scale(1.1) rotate(5deg); }
+
+        .product-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--cream);
+        }
+
+        .price {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-display);
+            font-style: italic;
+        }
+
+        .add-btn {
+            background: transparent;
+            border: none;
+            color: #888;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .add-btn:hover {
+            color: var(--cream);
+            border-bottom: 1px solid var(--gold);
+        }
+
+        /* --- 7. PARALLAX BREAK --- */
+        .parallax-break {
+            height: 60vh;
+            background: url('https://images.unsplash.com/photo-1559598467-f8b76c8155d0?q=80&w=2071&auto=format&fit=crop') fixed center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .parallax-break::before {
+            content: '';
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .parallax-content {
+            z-index: 2;
+            background: rgba(26, 15, 15, 0.8);
+            padding: 3rem 5rem;
+            text-align: center;
+            border: 1px solid var(--gold);
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- 8. FOOTER --- */
+        footer {
+            background: #110a0a;
+            padding: 5rem 5% 2rem;
+            color: #777;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            gap: 2rem;
+        }
+
+        .footer-logo h2 {
+            font-family: var(--font-display);
+            color: var(--cream);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .socials i {
+            margin-right: 15px;
+            color: var(--gold);
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        .socials i:hover { transform: translateY(-3px); color: #fff; }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 1px solid #222;
+            padding-top: 2rem;
+        }
+
+        /* --- MOBILE MENU STYLES --- */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 1001; /* Above the menu overlay */
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-left: 20px;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background: var(--dark-choco);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none; /* Click through when hidden */
+            transition: opacity 0.5s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu a {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--cream);
+            margin: 1rem 0;
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.5s ease;
+        }
+
+        /* Staggered Animation for Links */
+        .mobile-menu.active a:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+        .mobile-menu.active a:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+        .mobile-menu.active a:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+        .mobile-menu.active a:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile Specific Overrides */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 0.9rem; padding: 0 1rem; }
+            
+            nav { padding: 1.5rem 1.5rem; }
+            .nav-items { display: none; } /* Hide Desktop Nav */
+            .hamburger { display: block; } /* Show Mobile Toggle */
+            
+            .intro { padding: 4rem 1.5rem; }
+            .section-title { font-size: 2.2rem; }
+            
+            .parallax-content { width: 90%; padding: 2rem; }
+            .parallax-break { 
+                height: 50vh; 
+                background-attachment: scroll; /* Fix for iOS Jitter */
+            }
+            
+            .product-grid { grid-template-columns: 1fr; gap: 3rem; }
+            
+            .footer-content { flex-direction: column; text-align: center; }
+            .footer-logo { align-items: center; display: flex; flex-direction: column; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo"><span class="gold-text">NOIR</span> & BLANC</div>
+        <div class="nav-items">
+            <a href="#home">Home</a>
+            <a href="#collection">Chocolates</a>
+            <a href="#collection">Macarons</a>
+            <a href="#gifts">Gifting</a>
+        </div>
+        <div class="nav-icons" style="display: flex; align-items: center;">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-shopping-bag"></i>
+            <!-- Mobile Toggle Icon -->
+            <i class="fas fa-bars hamburger" onclick="toggleMenu()"></i>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="toggleMenu()">Home</a>
+        <a href="#collection" onclick="toggleMenu()">Chocolates</a>
+        <a href="#collection" onclick="toggleMenu()">Macarons</a>
+        <a href="#gifts" onclick="toggleMenu()">Gifting</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p>Est. Paris 1982</p>
+            <h1>The Art of <br><span class="gold-text">Indulgence</span></h1>
+            <button class="btn-gold" onclick="document.getElementById('collection').scrollIntoView()">Explore Collection</button>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="intro reveal">
+        <span class="section-subtitle">Our Philosophy</span>
+        <h2 class="section-title">Sugar, Spice, & Excellence</h2>
+        <p>
+            We don't just make sweets; we craft moments. Sourcing vanilla from Madagascar, 
+            cocoa from the depths of Venezuela, and butter from Normandy. 
+            Every bite is a symphony of flavor designed for the discerning palate.
+        </p>
+        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=2000&auto=format&fit=crop" style="width: 100px; opacity: 0.8;" alt="Signature">
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="collection">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <span class="section-subtitle">The Collection</span>
+            <h2 class="section-title">Signature Delights</h2>
+        </div>
+
+        <div class="product-grid">
+            <!-- Item 1 -->
+            <div class="product-card reveal">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1571506142035-187f9f237698?q=80&w=1984&auto=format&fit=crop" alt="Macarons">
+                </div>
+                <h3>Midnight Macarons</h3>
+                <span class="price">$32.00 / box</span>
+                <p style="font-size: 0.9rem; color: #888; margin-bottom: 1rem;">Dark Ganache & Gold Dust</p>
+                <button class="add-btn" onclick="addToCart('Midnight Macarons')">Add to Cart</button>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="product-card reveal">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1548907040-4baa42d10919?q=80&w=2000&auto=format&fit=crop" alt="Truffles">
+                </div>
+                <h3>Belgian Truffles</h3>
+                <span class="price">$45.00 / box</span>
+                <p style="font-size: 0.9rem; color: #888; margin-bottom: 1rem;">70% Cocoa & Sea Salt</p>
+                <button class="add-btn" onclick="addToCart('Belgian Truffles')">Add to Cart</button>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="product-card reveal">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1989&auto=format&fit=crop" alt="Cake">
+                </div>
+                <h3>The Opera Cake</h3>
+                <span class="price">$18.00 / slice</span>
+                <p style="font-size: 0.9rem; color: #888; margin-bottom: 1rem;">Almond Sponge & Coffee Syrup</p>
+                <button class="add-btn" onclick="addToCart('The Opera Cake')">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Feature -->
+    <section class="parallax-break">
+        <div class="parallax-content reveal">
+            <h2 class="section-title" style="margin-bottom: 10px;">Gift the Extraordinary</h2>
+            <p style="margin-bottom: 30px; color: #ddd;">Wrapped in silk, sealed with wax. The perfect gesture.</p>
+            <button class="btn-gold">Concierge Services</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>NOIR & BLANC</h2>
+                <p>128 Rue de Rivoli, Paris, France</p>
+                <br>
+                <div class="socials">
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-twitter"></i>
+                </div>
+            </div>
+            
+            <div>
+                <h4 style="color: #fff; margin-bottom: 1.5rem;">Boutique</h4>
+                <ul style="list-style: none; line-height: 2;">
+                    <li>Seasonal Menu</li>
+                    <li>Wedding Cakes</li>
+                    <li>Corporate Gifts</li>
+                    <li>Masterclasses</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="color: #fff; margin-bottom: 1.5rem;">Hours</h4>
+                <p>Mon - Fri: 09:00 - 20:00</p>
+                <p>Sat - Sun: 10:00 - 22:00</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Noir & Blanc Patisserie. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // 1. Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            
+            menu.classList.toggle('active');
+            
+            // Icon Animation
+            if (menu.classList.contains('active')) {
+                hamburger.classList.remove('fa-bars');
+                hamburger.classList.add('fa-times'); // Switch to X
+            } else {
+                hamburger.classList.add('fa-bars');
+                hamburger.classList.remove('fa-times'); // Switch back to bars
+            }
+        }
+
+        // 2. Scroll Reveal Animation
+        window.addEventListener('scroll', reveal);
+
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal(); // Trigger on load
+
+        // 2. Navbar Background Change on Scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // 3. Simple Cart Logic (Alert)
+        function addToCart(productName) {
+            // In a real app, this would update a database or local storage
+            const btn = event.target;
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Added";
+            btn.style.color = "#D4AF37";
+            
+            setTimeout(() => {
+                alert(`Exquisite choice. ${productName} has been added to your selection.`);
+                btn.innerText = originalText;
+                btn.style.color = "#888";
+            }, 200);
+        }
+    </script>
+</body>
+</html>
